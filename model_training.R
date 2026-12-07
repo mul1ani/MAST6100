@@ -32,3 +32,29 @@ test_participant_ids <- setdiff(
 # check the number of participants in each group
 length(train_participant_ids)
 length(test_participant_ids)
+
+
+
+# CREATE TRAINING AND TESTING DATASETS
+
+# create the training dataset using selected participant IDs
+training_data <- sleep_data_prepared[
+  sleep_data_prepared$user_id %in% train_participant_ids,
+]
+
+# create the testing dataset using remaining participant IDs
+testing_data <- sleep_data_prepared[
+  sleep_data_prepared$user_id %in% test_participant_ids,
+]
+
+# check the dimensions of the training dataset
+dim(training_data)
+
+# check the dimensions of the testing dataset
+dim(testing_data)
+
+
+
+
+
+
