@@ -423,3 +423,79 @@ table(
   sleep_data_intervals$sleep_quality,
   sleep_data_intervals$sleep_quality_binary
 )
+
+# display all variable names in the prepared dataset
+names(sleep_data_intervals)
+
+# FINAL DATASET PREPARATION
+
+# select the candidate predictors, participant identifier
+# and binary classification target
+sleep_data_prepared <- sleep_data_intervals[c(
+  "user_id",
+  "weekday",
+  "working_day",
+  "sleep_time",
+  "sleep_latency",
+  "Sleep_CSD2",
+  "Sleep_CSD6",
+  "usage_0_30",
+  "usage_30_60",
+  "usage_60_120",
+  "usage_120_180",
+  "sleep_quality_binary"
+)]
+
+# check the dimensions of the prepared dataset
+dim(sleep_data_prepared)
+
+# display the variable names
+names(sleep_data_prepared)
+
+# inspect the variable types
+str(sleep_data_prepared)
+
+# convert the binary target into a factor
+sleep_data_prepared$sleep_quality_binary <-
+  factor(sleep_data_prepared$sleep_quality_binary,
+         levels = c(0, 1))
+
+# check the target variable type
+str(sleep_data_prepared$sleep_quality_binary)
+
+# check the class distribution
+table(sleep_data_prepared$sleep_quality_binary)
+
+
+# check missing values in each variable
+colSums(is.na(sleep_data_prepared))
+
+# calculate the percentage of missing values
+round(colMeans(is.na(sleep_data_prepared)) * 100, 2)
+
+# count unique participants
+length(unique(sleep_data_prepared$user_id))
+
+# check the number of observations per participant
+summary(table(sleep_data_prepared$user_id))
+
+# check the final dataset dimensions
+dim(sleep_data_prepared)
+
+# check the final dataset structure
+str(sleep_data_prepared)
+
+# check missing values in each variable
+colSums(is.na(sleep_data_prepared))
+
+# check the binary target distribution
+table(sleep_data_prepared$sleep_quality_binary)
+
+# count unique participants
+length(unique(sleep_data_prepared$user_id))
+
+# calculate observations per participant
+participant_counts <- table(sleep_data_prepared$user_id)
+
+# summarise observations per participant
+summary(as.numeric(participant_counts))
