@@ -62,3 +62,48 @@ sum(is.na(sleep_data_clean$sleep_quality))
 
 # check the number of unique participants
 length(unique(sleep_data_clean$user_id))
+
+
+# ASSESING PREDICTORS
+
+# identify the initial candidate predictors
+candidate_predictors <- c(
+  "prebed_30_Usage_sum_duration",
+  "prebed_60_Usage_sum_duration",
+  "prebed_120_Usage_sum_duration",
+  "prebed_180_Usage_sum_duration",
+  "weekday",
+  "working_day",
+  "sleep_time",
+  "sleep_latency",
+  "Sleep_CSD2",
+  "Sleep_CSD6"
+)
+
+candidate_predictors
+candidate_predictors <- c("weekday", "working_day", "sleep_time")
+ls()
+
+candidate_predictors
+
+candidate_predictors <- c(
+  "prebed_30_Usage_sum_duration",
+  "prebed_60_Usage_sum_duration",
+  "prebed_120_Usage_sum_duration",
+  "prebed_180_Usage_sum_duration",
+  "weekday",
+  "working_day",
+  "sleep_time",
+  "sleep_latency",
+  "Sleep_CSD2",
+  "Sleep_CSD6"
+)
+
+ls()
+
+candidate_predictors
+
+str(sleep_data_clean[candidate_predictors])
+
+# display summary statistics for candidate predictors
+summary(sleep_data_clean[candidate_predictors])
