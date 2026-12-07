@@ -459,3 +459,42 @@ aggregate(
   data = sleep_data_prepared,
   FUN = median
 )
+
+
+# CORRELATION ANALYSIS
+
+# select continuous predictors for correlation analysis
+correlation_data <- sleep_data_prepared[c(
+  "sleep_time",
+  "sleep_latency",
+  "Sleep_CSD2",
+  "Sleep_CSD6",
+  "usage_0_30",
+  "usage_30_60",
+  "usage_60_120",
+  "usage_120_180"
+)]
+
+# calculate pairwise Pearson correlations
+correlation_matrix <- cor(
+  correlation_data,
+  method = "pearson"
+)
+
+# display the correlation matrix
+round(correlation_matrix, 2)
+
+# install and load the corrplot package
+install.packages("corrplot")
+library(corrplot)
+
+# visualise the correlation matrix
+corrplot(
+  correlation_matrix,
+  method = "color",
+  type = "upper",
+  addCoef.col = "black",
+  tl.col = "black",
+  tl.srt = 45,
+  number.cex = 0.7
+)
