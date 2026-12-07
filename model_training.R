@@ -54,7 +54,13 @@ dim(training_data)
 dim(testing_data)
 
 
+# CHECK FOR PARTICIPANT OVERLAP
 
+# identify participants appearing in both datasets
+participant_overlap <- intersect(
+  training_data$user_id,
+  testing_data$user_id
+)
 
-
-
+# count the number of overlapping participants
+length(participant_overlap)
