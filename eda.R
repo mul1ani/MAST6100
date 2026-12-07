@@ -423,3 +423,39 @@ ggplot(
   ) +
   theme_minimal() +
   guides(fill = "none")
+
+
+
+# CALCULATING GROUP SUMMARIES
+
+# calculate median values for each sleep quality group
+aggregate(
+  sleep_time ~ sleep_quality_binary,
+  data = sleep_data_prepared,
+  FUN = median
+)
+
+# calculate median sleep latency for each sleep quality group
+aggregate(
+  sleep_latency ~ sleep_quality_binary,
+  data = sleep_data_prepared,
+  FUN = median
+)
+
+# calculate median smartphone usage for each sleep quality group
+aggregate(
+  usage_0_30 ~ sleep_quality_binary,
+  data = sleep_data_prepared,
+  FUN = median
+)
+
+# calculate median smartphone usage across all remaining intervals
+aggregate(
+  cbind(
+    usage_30_60,
+    usage_60_120,
+    usage_120_180
+  ) ~ sleep_quality_binary,
+  data = sleep_data_prepared,
+  FUN = median
+)
