@@ -498,3 +498,72 @@ corrplot(
   tl.srt = 45,
   number.cex = 0.7
 )
+
+
+# SUMMARY OF EXPLORATORY DATA ANALYSIS
+# the main findings from exploratory data analysis
+
+# record the number of observations and predictors
+dim(sleep_data_prepared)
+
+# record the distribution of the target variable
+table(sleep_data_prepared$sleep_quality_binary)
+
+# calculate the percentage of each target class
+prop.table(
+  table(sleep_data_prepared$sleep_quality_binary)
+) * 100
+
+
+# calculate the majority class baseline accuracy
+majority_class_accuracy <- max(
+  prop.table(table(sleep_data_prepared$sleep_quality_binary))
+) * 100
+
+# display the majority class baseline accuracy
+majority_class_accuracy
+
+
+# identify the strongest absolute pairwise predictor correlation
+correlation_values <- correlation_matrix[
+  upper.tri(correlation_matrix)
+]
+
+# find the largest absolute correlation
+max_correlation <- max(abs(correlation_values))
+
+# display the strongest absolute correlation
+max_correlation
+
+# identify the predictor pair with the strongest absolute correlation
+which(
+  abs(correlation_matrix) == max_correlation,
+  arr.ind = TRUE
+)
+
+# compare median predictor values across sleep quality groups
+median_comparisons <- aggregate(
+  sleep_data_prepared[c(
+    "sleep_time",
+    "sleep_latency",
+    "Sleep_CSD2",
+    "Sleep_CSD6",
+    "usage_0_30",
+    "usage_30_60",
+    "usage_60_120",
+    "usage_120_180"
+  )],
+  by = list(
+    sleep_quality = sleep_data_prepared$sleep_quality_binary
+  ),
+  FUN = median
+)
+
+# display the median comparison table
+median_comparisons
+
+# better sleep quality was associated with longer median sleep time
+# and shorter median sleep latency
+# Sleep_CSD2 and Sleep_CSD6 had similar medians across both groups
+# smartphone usage medians were similar across both sleep quality groups
+
