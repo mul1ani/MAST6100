@@ -372,3 +372,54 @@ interval_correlations <- cor(usage_intervals)
 
 # display the correlation matrix
 round(interval_correlations, 3)
+
+
+
+# BINARY TARGET CONSTRUCTION
+
+
+# examine the frequency of each sleep quality rating
+table(sleep_data_clean$sleep_quality)
+
+# calculate the percentage of each rating
+round(
+  prop.table(table(sleep_data_clean$sleep_quality)) * 100,
+  2
+)
+
+# create a binary sleep quality target
+sleep_data_intervals$sleep_quality_binary <-
+  ifelse(sleep_data_intervals$sleep_quality <= 3, 0, 1)
+
+# examine the binary target distribution
+table(sleep_data_intervals$sleep_quality_binary)
+
+# calculate the percentage of each class
+round(
+  prop.table(table(sleep_data_intervals$sleep_quality_binary)) * 100,
+  2
+)
+
+# check for missing values in the binary target
+sum(is.na(sleep_data_intervals$sleep_quality_binary))
+
+# check that only two classes exist
+unique(sleep_data_intervals$sleep_quality_binary)
+
+# check the number of observations
+nrow(sleep_data_intervals)
+
+# check the dimensions of the updated dataset
+dim(sleep_data_intervals)
+
+# compare original sleep quality ratings with binary classes
+table(
+  sleep_data_intervals$sleep_quality,
+  sleep_data_intervals$sleep_quality_binary
+)
+
+# compare original sleep quality ratings with binary classes
+table(
+  sleep_data_intervals$sleep_quality,
+  sleep_data_intervals$sleep_quality_binary
+)
