@@ -107,3 +107,268 @@ str(sleep_data_clean[candidate_predictors])
 
 # display summary statistics for candidate predictors
 summary(sleep_data_clean[candidate_predictors])
+
+
+
+# CORRELATION ALAYSIS
+
+# select the four smartphone usage variables
+phone_usage <- sleep_data_clean[c(
+  "prebed_30_Usage_sum_duration",
+  "prebed_60_Usage_sum_duration",
+  "prebed_120_Usage_sum_duration",
+  "prebed_180_Usage_sum_duration"
+)]
+
+# calculate the correlation matrix
+phone_correlations <- cor(phone_usage)
+
+# display the correlation matrix
+round(phone_correlations, 3)
+
+# is transformstion appropriate 
+all(
+  sleep_data_clean$prebed_60_Usage_sum_duration >=
+    sleep_data_clean$prebed_30_Usage_sum_duration
+)
+
+all(
+  sleep_data_clean$prebed_120_Usage_sum_duration >=
+    sleep_data_clean$prebed_60_Usage_sum_duration
+)
+
+all(
+  sleep_data_clean$prebed_180_Usage_sum_duration >=
+    sleep_data_clean$prebed_120_Usage_sum_duration
+)
+
+# CREATE NON-OVERLAPPING USAGE INTERVALS
+
+# create a copy of the cleaned dataset
+sleep_data_intervals <- sleep_data_clean
+
+
+# calculate smartphone usage in separate time intervals
+sleep_data_intervals$usage_0_30 <-
+  sleep_data_clean$prebed_30_Usage_sum_duration
+
+sleep_data_intervals$usage_30_60 <-
+  sleep_data_clean$prebed_60_Usage_sum_duration -
+  sleep_data_clean$prebed_30_Usage_sum_duration
+
+sleep_data_intervals$usage_60_120 <-
+  sleep_data_clean$prebed_120_Usage_sum_duration -
+  sleep_data_clean$prebed_60_Usage_sum_duration
+
+sleep_data_intervals$usage_120_180 <-
+  sleep_data_clean$prebed_180_Usage_sum_duration -
+  sleep_data_clean$prebed_120_Usage_sum_duration
+
+sleep_data_intervals <- sleep_data_clean
+
+dim(sleep_data_intervals)
+
+# calculate smartphone usage in separate time intervals
+sleep_data_intervals$usage_0_30 <-
+  sleep_data_clean$prebed_30_Usage_sum_duration
+
+sleep_data_intervals$usage_30_60 <-
+  sleep_data_clean$prebed_60_Usage_sum_duration -
+  sleep_data_clean$prebed_30_Usage_sum_duration
+
+sleep_data_intervals$usage_60_120 <-
+  sleep_data_clean$prebed_120_Usage_sum_duration -
+  sleep_data_clean$prebed_60_Usage_sum_duration
+
+sleep_data_intervals$usage_120_180 <-
+  sleep_data_clean$prebed_180_Usage_sum_duration -
+  sleep_data_clean$prebed_120_Usage_sum_duration
+
+
+# calculate usage in the final 30 minutes before bed
+sleep_data_intervals$usage_0_30 <-
+  sleep_data_clean$prebed_30_Usage_sum_duration
+
+
+# calculate usage between 60 and 120 minutes before bed
+sleep_data_intervals$usage_60_120 <-
+  sleep_data_clean$prebed_120_Usage_sum_duration -
+  sleep_data_clean$prebed_60_Usage_sum_duration
+
+
+# calculate usage between 120 and 180 minutes before bed
+sleep_data_intervals$usage_120_180 <-
+  sleep_data_clean$prebed_180_Usage_sum_duration -
+  sleep_data_clean$prebed_120_Usage_sum_duration
+
+# select the four new usage interval variables
+usage_intervals <- sleep_data_intervals[c(
+  "usage_0_30",
+  "usage_30_60",
+  "usage_60_120",
+  "usage_120_180"
+)]
+# inspect summary statistics
+summary(usage_intervals)
+
+usage_intervals <- sleep_data_intervals[c(
+  "usage_0_30",
+  "usage_30_60",
+  "usage_60_120",
+  "usage_120_180"
+)]
+
+
+# create the four separate smartphone usage intervals
+
+sleep_data_intervals$usage_0_30 <-
+  sleep_data_clean$prebed_30_Usage_sum_duration
+
+sleep_data_intervals$usage_30_60 <-
+  sleep_data_clean$prebed_60_Usage_sum_duration -
+  sleep_data_clean$prebed_30_Usage_sum_duration
+
+sleep_data_intervals$usage_60_120 <-
+  sleep_data_clean$prebed_120_Usage_sum_duration -
+  sleep_data_clean$prebed_60_Usage_sum_duration
+
+sleep_data_intervals$usage_120_180 <-
+  sleep_data_clean$prebed_180_Usage_sum_duration -
+  sleep_data_clean$prebed_120_Usage_sum_duration
+
+names(sleep_data_intervals)
+
+usage_intervals <- sleep_data_intervals[c(
+  "usage_0_30",
+  "usage_30_60",
+  "usage_60_120",
+  "usage_120_180"
+)]
+
+
+sleep_data_intervals$usage_60_120 <-
+  sleep_data_clean$prebed_120_Usage_sum_duration -
+  sleep_data_clean$prebed_60_Usage_sum_duration
+
+names(sleep_data_intervals)[
+  names(sleep_data_intervals) %in% c(
+    "usage_0_30",
+    "usage_30_60",
+    "usage_60_120",
+    "usage_120_180"
+  )
+]
+
+usage_intervals <- sleep_data_intervals[c(
+  "usage_0_30",
+  "usage_30_60",
+  "usage_60_120",
+  "usage_120_180"
+)]
+
+summary(usage_intervals)
+
+
+# check for negative usage values in each interval
+colSums(usage_intervals < 0)
+
+# check whether any interval values are missing
+colSums(is.na(usage_intervals))
+
+# check whether all intervals stay within their expected duration
+c(
+  usage_0_30 = max(usage_intervals$usage_0_30),
+  usage_30_60 = max(usage_intervals$usage_30_60),
+  usage_60_120 = max(usage_intervals$usage_60_120),
+  usage_120_180 = max(usage_intervals$usage_120_180)
+)
+
+# calculate correlations between non-overlapping intervals
+interval_correlations <- cor(usage_intervals)
+
+# display the correlation matrix
+round(interval_correlations, 3)
+
+
+
+# NON-OVERLAPPING PHONE USAGE INTERVALS
+
+# calculate correlations between non-overlapping intervals
+interval_correlations <- cor(usage_intervals)
+
+# display the correlation matrix
+round(interval_correlations, 3)
+
+
+# 6. NON-OVERLAPPING PHONE USAGE INTERVALS
+
+# create a separate dataset for the derived intervals
+sleep_data_intervals <- sleep_data_clean
+
+
+# calculate smartphone usage during the first 30 minutes
+sleep_data_intervals$usage_0_30 <-
+  sleep_data_clean$prebed_30_Usage_sum_duration
+
+# calculate smartphone usage between 30 and 60 minutes
+sleep_data_intervals$usage_30_60 <-
+  sleep_data_clean$prebed_60_Usage_sum_duration -
+  sleep_data_clean$prebed_30_Usage_sum_duration
+
+# calculate smartphone usage between 60 and 120 minutes
+sleep_data_intervals$usage_60_120 <-
+  sleep_data_clean$prebed_120_Usage_sum_duration -
+  sleep_data_clean$prebed_60_Usage_sum_duration
+
+# calculate smartphone usage between 120 and 180 minutes
+sleep_data_intervals$usage_120_180 <-
+  sleep_data_clean$prebed_180_Usage_sum_duration -
+  sleep_data_clean$prebed_120_Usage_sum_duration
+
+
+# create a dataset containing only the derived intervals
+usage_intervals <- sleep_data_intervals[c(
+  "usage_0_30",
+  "usage_30_60",
+  "usage_60_120",
+  "usage_120_180"
+)]
+
+
+# display the names of the derived interval variables
+names(sleep_data_intervals)[
+  names(sleep_data_intervals) %in% c(
+    "usage_0_30",
+    "usage_30_60",
+    "usage_60_120",
+    "usage_120_180"
+  )
+]
+
+
+# create a dataset containing only the derived intervals
+usage_intervals <- sleep_data_intervals[c(
+  "usage_0_30",
+  "usage_30_60",
+  "usage_60_120",
+  "usage_120_180"
+)]
+
+# check the dimensions of the interval dataset
+dim(usage_intervals)
+
+# inspect the interval variables
+summary(usage_intervals)
+
+
+# check for negative usage values
+colSums(usage_intervals < 0)
+
+# check for missing values
+colSums(is.na(usage_intervals))
+
+# calculate correlations between non-overlapping intervals
+interval_correlations <- cor(usage_intervals)
+
+# display the correlation matrix
+round(interval_correlations, 3)
