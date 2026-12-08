@@ -35,3 +35,47 @@ dim(svm_test_data)
 
 # inspect the testing data structure
 str(svm_test_data)
+
+# TRAIN SUPPORT VECTOR MACHINE MODEL
+
+# set seed to make model results reproducible
+set.seed(123)
+
+# train an SVM using a radial basis function kernel
+svm_model <- e1071::svm(
+  sleep_quality_binary ~ .,
+  data = svm_train_data,
+  kernel = "radial",
+  cost = 1,
+  gamma = 1 / 10,
+  scale = FALSE,
+  probability = TRUE
+)
+
+# display the fitted SVM model
+print(svm_model)
+
+# GENERATE SVM PREDICTIONS
+
+# predict sleep quality for the testing observations
+svm_predictions <- predict(
+  svm_model,
+  newdata = svm_test_data
+)
+
+# display the first six predictions
+head(svm_predictions)
+
+# check the number of predictions generated
+length(svm_predictions)
+
+# EVALUATE SVM CLASSIFICATIONS
+
+# compare predicted classes with actual sleep quality
+svm_confusion_matrix <- table(
+  Actual = svm_test_data$sleep_quality_binary,
+  Predicted = svm_predictions
+)
+
+# display the confusion matrix
+svm_confusion_matrix
