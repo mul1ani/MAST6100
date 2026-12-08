@@ -437,3 +437,22 @@ logistic_auc <- pROC::auc(logistic_roc)
 
 # display the AUC value
 logistic_auc
+
+
+# PLOTTING ROC CURVE
+
+# plot the receiver operating characteristic curve
+plot(
+  logistic_roc,
+  main = "ROC Curve - Logistic Regression",
+  col = "blue",
+  lwd = 2
+)
+
+# add a diagonal reference line representing random classification
+abline(
+  a = 0,
+  b = 1,
+  lty = 2,
+  col = "red"
+)
