@@ -155,3 +155,19 @@ rf_importance <- randomForest::importance(rf_model)
 
 # display variable importance values
 rf_importance
+
+# PLOT RANDOM FOREST VARIABLE IMPORTANCE
+
+# display variable importance using mean decrease accuracy and gini
+randomForest::varImpPlot(
+  rf_model,
+  main = "Random Forest Variable Importance"
+)
+
+# PLOT RANDOM FOREST OOB ERROR
+
+# display the OOB error rate as the number of trees increases
+plot(
+  rf_model,
+  main = "Random Forest OOB Error"
+)
