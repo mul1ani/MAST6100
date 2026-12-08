@@ -82,3 +82,45 @@ table(testing_data$sleep_quality_binary)
 prop.table(
   table(testing_data$sleep_quality_binary)
 ) * 100
+
+
+# INSPECT TRAINING DATA STRUCTURE
+
+# examine the structure of the training dataset
+str(training_data)
+
+# examine the summary of the training dataset
+summary(training_data)
+
+
+# CONVERT BINARY PREDICTORS
+
+# convert weekday into a categorical variable
+training_data$weekday <- factor(training_data$weekday)
+
+# convert working_day into a categorical variable
+training_data$working_day <- factor(training_data$working_day)
+
+# check the updated variable types
+str(training_data[c("weekday", "working_day")])
+
+# convert weekday using the training factor levels
+testing_data$weekday <- factor(
+  testing_data$weekday,
+  levels = levels(training_data$weekday)
+)
+
+# convert working_day using the training factor levels
+testing_data$working_day <- factor(
+  testing_data$working_day,
+  levels = levels(training_data$working_day)
+)
+
+# check the updated testing variable types
+str(testing_data[c("weekday", "working_day")])
+
+# check for missing values in training binary predictors
+colSums(is.na(training_data[c("weekday", "working_day")]))
+
+# check for missing values in testing binary predictors
+colSums(is.na(testing_data[c("weekday", "working_day")]))
