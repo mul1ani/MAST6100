@@ -53,7 +53,6 @@ dim(training_data)
 # check the dimensions of the testing dataset
 dim(testing_data)
 
-
 # CHECK FOR PARTICIPANT OVERLAP
 
 # identify participants appearing in both datasets
@@ -64,3 +63,22 @@ participant_overlap <- intersect(
 
 # count the number of overlapping participants
 length(participant_overlap)
+
+
+# CHECK TARGET CLASS DISTRIBUTION
+
+# count sleep quality classes in the training dataset
+table(training_data$sleep_quality_binary)
+
+# calculate training class percentages
+prop.table(
+  table(training_data$sleep_quality_binary)
+) * 100
+
+# count sleep quality classes in the testing dataset
+table(testing_data$sleep_quality_binary)
+
+# calculate testing class percentages
+prop.table(
+  table(testing_data$sleep_quality_binary)
+) * 100
