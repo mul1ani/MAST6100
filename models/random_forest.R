@@ -129,3 +129,29 @@ rf_auc <- pROC::auc(rf_roc)
 
 # display the AUC
 rf_auc
+
+# PLOT RANDOM FOREST ROC CURVE
+
+# plot the ROC curve
+plot(
+  rf_roc,
+  main = "Random Forest ROC Curve",
+  col = "blue",
+  lwd = 2
+)
+
+# add a diagonal reference line representing random classification
+abline(
+  a = 0,
+  b = 1,
+  lty = 2,
+  col = "red"
+)
+
+# EXAMINE RANDOM FOREST VARIABLE IMPORTANCE
+
+# calculate variable importance measures
+rf_importance <- randomForest::importance(rf_model)
+
+# display variable importance values
+rf_importance
