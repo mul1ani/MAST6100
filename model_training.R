@@ -124,3 +124,53 @@ colSums(is.na(training_data[c("weekday", "working_day")]))
 
 # check for missing values in testing binary predictors
 colSums(is.na(testing_data[c("weekday", "working_day")]))
+
+
+# SEPARATE PREDICTORS AND TARGET
+
+# store participant IDs separately
+train_user_id <- training_data$user_id
+test_user_id <- testing_data$user_id
+
+# extract the target variable
+train_target <- training_data$sleep_quality_binary
+test_target <- testing_data$sleep_quality_binary
+
+# select the ten predictor variables
+train_predictors <- training_data[c(
+  "weekday",
+  "working_day",
+  "sleep_time",
+  "sleep_latency",
+  "Sleep_CSD2",
+  "Sleep_CSD6",
+  "usage_0_30",
+  "usage_30_60",
+  "usage_60_120",
+  "usage_120_180"
+)]
+
+test_predictors <- testing_data[c(
+  "weekday",
+  "working_day",
+  "sleep_time",
+  "sleep_latency",
+  "Sleep_CSD2",
+  "Sleep_CSD6",
+  "usage_0_30",
+  "usage_30_60",
+  "usage_60_120",
+  "usage_120_180"
+)]
+
+# check training predictor dimensions
+dim(train_predictors)
+
+# check testing predictor dimensions
+dim(test_predictors)
+
+# check training target length
+length(train_target)
+
+# check testing target length
+length(test_target)
