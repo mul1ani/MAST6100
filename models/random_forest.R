@@ -88,3 +88,44 @@ rf_confusion_matrix <- table(
 
 # display the confusion matrix
 rf_confusion_matrix
+
+# CALCULATE RANDOM FOREST PERFORMANCE METRICS
+
+# calculate overall classification accuracy
+rf_accuracy <- sum(diag(rf_confusion_matrix)) /
+  sum(rf_confusion_matrix)
+
+# calculate sensitivity for poorer sleep quality
+rf_sensitivity <- rf_confusion_matrix["0", "0"] /
+  sum(rf_confusion_matrix["0", ])
+
+# calculate specificity for better sleep quality
+rf_specificity <- rf_confusion_matrix["1", "1"] /
+  sum(rf_confusion_matrix["1", ])
+
+# calculate balanced accuracy
+rf_balanced_accuracy <- (
+  rf_sensitivity + rf_specificity
+) / 2
+
+# display performance metrics as percentages
+rf_accuracy * 100
+rf_sensitivity * 100
+rf_specificity * 100
+rf_balanced_accuracy * 100
+
+# CALCULATE RANDOM FOREST ROC-AUC
+
+# calculate the ROC curve using predicted probabilities
+rf_roc <- pROC::roc(
+  response = test_target,
+  predictor = rf_probabilities[, "1"],
+  levels = c("0", "1"),
+  direction = "<"
+)
+
+# calculate the area under the ROC curve
+rf_auc <- pROC::auc(rf_roc)
+
+# display the AUC
+rf_auc
