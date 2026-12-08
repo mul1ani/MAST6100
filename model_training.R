@@ -392,3 +392,48 @@ logistic_accuracy <- sum(
 
 # display model accuracy as a percentage
 logistic_accuracy * 100
+
+# CALCULATE SENSITIVITY AND SPECIFICITY
+
+# calculate sensitivity for poorer sleep quality
+logistic_sensitivity <- logistic_confusion_matrix[1, 1] /
+  sum(logistic_confusion_matrix[1, ])
+
+# calculate specificity for poorer sleep quality
+logistic_specificity <- logistic_confusion_matrix[2, 2] /
+  sum(logistic_confusion_matrix[2, ])
+
+# display sensitivity as a percentage
+logistic_sensitivity * 100
+
+# display specificity as a percentage
+logistic_specificity * 100
+
+# CALCULATE BALANCE ACCURACY
+
+# calculate balanced accuracy using sensitivity and specificity
+logistic_balanced_accuracy <- (
+  logistic_sensitivity + logistic_specificity
+) / 2
+
+# display balanced accuracy as a percentage
+logistic_balanced_accuracy * 100
+
+# check whether the pROC package is installed
+requireNamespace("pROC", quietly = TRUE)
+
+# CALCULATE ROC-AUC
+
+# generate the ROC curve using actual classes and predicted probabilities
+logistic_roc <- pROC::roc(
+  response = test_target,
+  predictor = logistic_probabilities,
+  levels = c("0", "1"),
+  direction = "<"
+)
+
+# calculate the area under the ROC curve
+logistic_auc <- pROC::auc(logistic_roc)
+
+# display the AUC value
+logistic_auc
