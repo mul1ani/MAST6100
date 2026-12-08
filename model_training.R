@@ -263,3 +263,64 @@ colSums(is.na(test_predictors_scaled))
 
 # check the dimensions of the scaled testing predictors
 dim(test_predictors_scaled)
+
+# CHECK TARGET VARIABLE LEVELS
+
+# check the training target levels
+levels(train_target)
+
+# check the testing target levels
+levels(test_target)
+
+# check the training target structure
+str(train_target)
+
+# count observations in each training class
+table(train_target)
+
+# calculate training class percentages
+prop.table(table(train_target)) * 100
+
+# count observations in each testing class
+table(test_target)
+
+# calculate testing class percentages
+prop.table(table(test_target)) * 100
+
+
+# PREPARE LOGISTIC REGRESSION DATA
+
+# combine scaled training predictors and target
+logistic_train_data <- data.frame(
+  train_predictors_scaled,
+  sleep_quality_binary = train_target
+)
+
+# inspect the dimensions
+dim(logistic_train_data)
+
+# inspect the dataset structure
+str(logistic_train_data)
+
+# PREPARE LOGISTIC REGRESSION TEST DATA
+
+# combine scaled testing predictors and target
+logistic_test_data <- data.frame(
+  test_predictors_scaled,
+  sleep_quality_binary = test_target
+)
+
+# inspect the dimensions
+dim(logistic_test_data)
+
+# inspect the dataset structure
+str(logistic_test_data)
+
+
+# CHECK LOGISTIC REGRESSION DATA
+
+# check missing values in training data
+colSums(is.na(logistic_train_data))
+
+# check missing values in testing data
+colSums(is.na(logistic_test_data))
