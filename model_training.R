@@ -324,3 +324,71 @@ colSums(is.na(logistic_train_data))
 
 # check missing values in testing data
 colSums(is.na(logistic_test_data))
+
+# TRAIN LOGISTIC REGRESSION MODEL
+
+# fit a logistic regression model using all ten predictors
+logistic_model <- glm(
+  sleep_quality_binary ~ .,
+  data = logistic_train_data,
+  family = binomial
+)
+
+# display the fitted model
+summary(logistic_model)
+
+# 27. GENERATE LOGISTIC REGRESSION PREDICTIONS
+
+# predict probabilities of better sleep quality
+logistic_probabilities <- predict(
+  logistic_model,
+  newdata = logistic_test_data,
+  type = "response"
+)
+
+# display the first six predicted probabilities
+head(logistic_probabilities)
+
+
+# GENERATE CLASS PREDICTIONS
+
+# convert predicted probabilities into class predictions
+logistic_predictions <- ifelse(
+  logistic_probabilities >= 0.5,
+  1,
+  0
+)
+
+# convert predictions into a factor
+logistic_predictions <- factor(
+  logistic_predictions,
+  levels = c(0, 1)
+)
+
+# inspect the first six predictions
+head(logistic_predictions)
+
+# count predicted observations in each class
+table(logistic_predictions)
+
+# CONFUSION MATRIX
+
+# compare predicted and actual sleep quality classes
+logistic_confusion_matrix <- table(
+  Actual = test_target,
+  Predicted = logistic_predictions
+)
+
+# display the confusion matrix
+logistic_confusion_matrix
+
+
+# CALCULATE MODEL ACCURACY
+
+# calculate the proportion of correct predictions
+logistic_accuracy <- sum(
+  diag(logistic_confusion_matrix)
+) / sum(logistic_confusion_matrix)
+
+# display model accuracy as a percentage
+logistic_accuracy * 100
