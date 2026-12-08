@@ -174,3 +174,92 @@ length(train_target)
 
 # check testing target length
 length(test_target)
+
+
+# NUMERICAL PREDICTORS
+
+# select continuous numerical predictors
+numeric_predictors <- c(
+  "sleep_time",
+  "sleep_latency",
+  "Sleep_CSD2",
+  "Sleep_CSD6",
+  "usage_0_30",
+  "usage_30_60",
+  "usage_60_120",
+  "usage_120_180"
+)
+
+# check the selected numerical predictor names
+numeric_predictors
+
+# CALCULATE SCALING PARAMETERS
+
+# calculate the mean of each numerical predictor
+train_means <- sapply(
+  train_predictors[numeric_predictors],
+  mean
+)
+
+# calculate the standard deviation of each numerical predictor
+train_sds <- sapply(
+  train_predictors[numeric_predictors],
+  sd
+)
+
+# display the training means
+train_means
+
+# display the training standard deviations
+train_sds
+
+# STANDARDISE TRAINING PREDICTORS
+
+# create a copy of the training predictors
+train_predictors_scaled <- train_predictors
+
+# standardise continuous numerical predictors
+train_predictors_scaled[numeric_predictors] <- scale(
+  train_predictors[numeric_predictors],
+  center = train_means,
+  scale = train_sds
+)
+
+# display the first six rows of the scaled predictors
+head(train_predictors_scaled)
+
+# STANDARDISE TESTING PREDICTORS
+
+# create a copy of the testing predictors
+test_predictors_scaled <- test_predictors
+
+# standardise testing predictors using training parameters
+test_predictors_scaled[numeric_predictors] <- scale(
+  test_predictors[numeric_predictors],
+  center = train_means,
+  scale = train_sds
+)
+
+# display the first six rows of the scaled testing predictors
+head(test_predictors_scaled)
+
+
+# VERIFYING TRAINING  SCALING
+
+# calculate the means of the scaled training predictors
+colMeans(train_predictors_scaled[numeric_predictors])
+
+# calculate the standard deviations of the scaled training predictors
+sapply(
+  train_predictors_scaled[numeric_predictors],
+  sd
+)
+
+# calculate the means of the scaled training predictors
+colMeans(train_predictors_scaled[numeric_predictors])
+
+# check for missing values in scaled testing predictors
+colSums(is.na(test_predictors_scaled))
+
+# check the dimensions of the scaled testing predictors
+dim(test_predictors_scaled)
