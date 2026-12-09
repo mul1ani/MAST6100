@@ -104,3 +104,63 @@ nn_probabilities <- neuralnet::compute(
 
 # inspect the predicted probabilities
 head(nn_probabilities)
+
+# convert predicted probabilities into class predictions
+nn_predictions <- ifelse(nn_probabilities >= 0.5, 1, 0)
+
+# convert predictions to a factor with consistent class levels
+nn_predictions <- factor(
+  nn_predictions,
+  levels = c(0, 1)
+)
+
+# inspect the predicted classes
+head(nn_predictions)
+
+#  EVALUATE NEURAL NETWORK MODEL
+
+# generate the confusion matrix
+nn_confusion_matrix <- table(
+  Actual = factor(
+    nn_test_data$sleep_quality_binary,
+    levels = c(0, 1)
+  ),
+  Predicted = nn_predictions
+)
+
+# display the confusion matrix
+nn_confusion_matrix
+
+# calculate overall accuracy
+nn_accuracy <- sum(diag(nn_confusion_matrix)) /
+  sum(nn_confusion_matrix)
+
+# calculate sensitivity for poorer sleep quality (class 0)
+nn_sensitivity <- nn_confusion_matrix["0", "0"] /
+  sum(nn_confusion_matrix["0", ])
+
+# calculate specificity for better sleep quality (class 1)
+nn_specificity <- nn_confusion_matrix["1", "1"] /
+  sum(nn_confusion_matrix["1", ])
+
+# calculate balanced accuracy
+nn_balanced_accuracy <- (
+  nn_sensitivity + nn_specificity
+) / 2
+
+# display evaluation metrics
+nn_accuracy
+nn_sensitivity
+nn_specificity
+nn_balanced_accuracy
+
+# calculate the ROC curve
+nn_roc <- pROC::roc(
+  response = nn_test_data$sleep_quality_binary,
+  predictor = as.vector(nn_probabilities),
+  levels = c(0, 1),
+  direction = "<"
+)
+
+# calculate the area under the ROC curve
+nn_auc <- pROC::auc(nn_roc)
