@@ -164,3 +164,10 @@ nn_roc <- pROC::roc(
 
 # calculate the area under the ROC curve
 nn_auc <- pROC::auc(nn_roc)
+
+# plot the neural network ROC curve
+plot(
+  nn_roc,
+  main = "Neural Network ROC Curve",
+  col = "blue"
+)
