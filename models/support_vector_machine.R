@@ -6,8 +6,6 @@
 # load the shared training and testing data
 source("model_training.R")
 
-install.packages("e1071")
-
 # PREPARE SVM TRAINING DATA
 
 # combine scaled training predictors and target
@@ -146,30 +144,6 @@ plot(
   col = "blue"
 )
 
-# TUNE SVM HYPERPARAMETERS
-
-# set seed to make tuning reproducible
-set.seed(123)
-
-# perform 5-fold cross-validation across different parameter values
-svm_tuning <- e1071::tune(
-  e1071::svm,
-  sleep_quality_binary ~ .,
-  data = svm_train_data,
-  kernel = "radial",
-  ranges = list(
-    cost = c(0.1, 1, 10, 100),
-    gamma = c(0.001, 0.01, 0.1, 1)
-  ),
-  tunecontrol = e1071::tune.control(
-    cross = 5
-  ),
-  scale = FALSE
-)
-
-# display the tuning results
-print(svm_tuning)
-
 # CHECK TRAINING PARTICIPANT IDS
 
 # check the number of training participant IDs
@@ -220,8 +194,6 @@ svm_parameter_grid
 
 # check the number of combinations
 nrow(svm_parameter_grid)
-
-svm_parameter_grid
 
 # PERFORM PARTICIPANT-LEVEL SVM CROSS-VALIDATION
 
@@ -340,3 +312,113 @@ for (i in seq_len(nrow(svm_parameter_grid))) {
 
 # display the cross-validation results
 svm_cv_results
+
+# TRAIN TUNED SUPPORT VECTOR MACHINE MODEL
+
+# set seed to make model results reproducible
+set.seed(123)
+
+# train the SVM using the best cross-validation parameters
+svm_tuned_model <- e1071::svm(
+  sleep_quality_binary ~ .,
+  data = svm_train_data,
+  kernel = "radial",
+  cost = 10,
+  gamma = 0.1,
+  scale = FALSE,
+  probability = TRUE
+)
+
+# display the fitted tuned SVM model
+print(svm_tuned_model)
+
+# GENERATE TUNED SVM PREDICTIONS
+
+# predict sleep quality for the testing observations
+svm_tuned_predictions <- predict(
+  svm_tuned_model,
+  newdata = svm_test_data
+)
+
+# display the first six predictions
+head(svm_tuned_predictions)
+
+# check the number of predictions generated
+length(svm_tuned_predictions)
+
+# EVALUATE TUNED SVM CLASSIFICATIONS
+
+# compare predicted classes with actual sleep quality
+svm_tuned_confusion_matrix <- table(
+  Actual = svm_test_data$sleep_quality_binary,
+  Predicted = svm_tuned_predictions
+)
+
+# display the confusion matrix
+svm_tuned_confusion_matrix
+
+# CALCULATE TUNED SVM PERFORMANCE METRICS
+
+# calculate overall classification accuracy
+svm_tuned_accuracy <- sum(diag(svm_tuned_confusion_matrix)) /
+  sum(svm_tuned_confusion_matrix)
+
+# calculate sensitivity for poorer sleep quality (class 0)
+svm_tuned_sensitivity <- svm_tuned_confusion_matrix["0", "0"] /
+  sum(svm_tuned_confusion_matrix["0", ])
+
+# calculate specificity for better sleep quality (class 1)
+svm_tuned_specificity <- svm_tuned_confusion_matrix["1", "1"] /
+  sum(svm_tuned_confusion_matrix["1", ])
+
+# calculate balanced accuracy
+svm_tuned_balanced_accuracy <- (
+  svm_tuned_sensitivity + svm_tuned_specificity
+) / 2
+
+# display the evaluation metrics
+svm_tuned_accuracy
+svm_tuned_sensitivity
+svm_tuned_specificity
+svm_tuned_balanced_accuracy
+
+# EXTRACT TUNED SVM PREDICTED PROBABILITIES
+
+# extract predicted class probabilities
+svm_tuned_probabilities <- attr(
+  predict(
+    svm_tuned_model,
+    newdata = svm_test_data,
+    probability = TRUE
+  ),
+  "probabilities"
+)
+
+# extract probabilities for better sleep quality (class 1)
+svm_tuned_probability_class1 <- svm_tuned_probabilities[, "1"]
+
+# display the first six probabilities
+head(svm_tuned_probability_class1)
+
+# CALCULATE TUNED SVM ROC-AUC
+
+# generate the ROC curve using class 1 as the positive class
+svm_tuned_roc <- pROC::roc(
+  response = svm_test_data$sleep_quality_binary,
+  predictor = svm_tuned_probability_class1,
+  levels = c("0", "1"),
+  direction = "<"
+)
+
+# calculate the area under the ROC curve
+svm_tuned_auc <- pROC::auc(svm_tuned_roc)
+
+# display the AUC value
+svm_tuned_auc
+
+# plot the ROC curve
+plot(
+  svm_tuned_roc,
+  main = "Tuned Support Vector Machine ROC Curve",
+  col = "blue"
+)
