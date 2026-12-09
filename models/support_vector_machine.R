@@ -79,3 +79,28 @@ svm_confusion_matrix <- table(
 
 # display the confusion matrix
 svm_confusion_matrix
+
+# CALCULATE SVM PERFORMANCE METRICS
+
+# calculate overall classification accuracy
+svm_accuracy <- sum(diag(svm_confusion_matrix)) /
+  sum(svm_confusion_matrix)
+
+# calculate sensitivity for poorer sleep quality (class 0)
+svm_sensitivity <- svm_confusion_matrix["0", "0"] /
+  sum(svm_confusion_matrix["0", ])
+
+# calculate specificity for better sleep quality (class 1)
+svm_specificity <- svm_confusion_matrix["1", "1"] /
+  sum(svm_confusion_matrix["1", ])
+
+# calculate balanced accuracy
+svm_balanced_accuracy <- (
+  svm_sensitivity + svm_specificity
+) / 2
+
+# display the evaluation metrics
+svm_accuracy
+svm_sensitivity
+svm_specificity
+svm_balanced_accuracy
