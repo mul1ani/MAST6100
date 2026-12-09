@@ -93,3 +93,14 @@ nn_model <- neuralnet::neuralnet(
 
 # inspect the trained neural network
 print(nn_model)
+
+#  GENERATE NEURAL NETWORK PREDICTIONS
+
+# generate predicted probabilities for the test observations
+nn_probabilities <- neuralnet::compute(
+  nn_model,
+  nn_test_data[, setdiff(names(nn_test_data), "sleep_quality_binary")]
+)$net.result
+
+# inspect the predicted probabilities
+head(nn_probabilities)
