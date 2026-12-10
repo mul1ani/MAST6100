@@ -1,9 +1,17 @@
 
- ####################
- #  Neural Network  #
- ####################
+####################
+#  Neural Network  #
+####################
+
+
+# GRAPH COLOURS
+light_blue <- "#87CEFA"
+
+
+# LOAD SHARED TRAINING AND TESTING DATA
 
 source("model_training.R")
+
 
 # PREPARE NEURAL NETWORK TRAINING DATA
 
@@ -94,7 +102,8 @@ nn_model <- neuralnet::neuralnet(
 # inspect the trained neural network
 print(nn_model)
 
-#  GENERATE NEURAL NETWORK PREDICTIONS
+
+# GENERATE NEURAL NETWORK PREDICTIONS
 
 # generate predicted probabilities for the test observations
 nn_probabilities <- neuralnet::compute(
@@ -117,7 +126,8 @@ nn_predictions <- factor(
 # inspect the predicted classes
 head(nn_predictions)
 
-#  EVALUATE NEURAL NETWORK MODEL
+
+# EVALUATE NEURAL NETWORK MODEL
 
 # generate the confusion matrix
 nn_confusion_matrix <- table(
@@ -154,6 +164,9 @@ nn_sensitivity
 nn_specificity
 nn_balanced_accuracy
 
+
+# CALCULATE NEURAL NETWORK ROC-AUC
+
 # calculate the ROC curve
 nn_roc <- pROC::roc(
   response = nn_test_data$sleep_quality_binary,
@@ -165,9 +178,24 @@ nn_roc <- pROC::roc(
 # calculate the area under the ROC curve
 nn_auc <- pROC::auc(nn_roc)
 
+# display the AUC
+nn_auc
+
+
+# PLOT NEURAL NETWORK ROC CURVE
+
 # plot the neural network ROC curve
 plot(
   nn_roc,
   main = "Neural Network ROC Curve",
-  col = "blue"
+  col = light_blue,
+  lwd = 2
+)
+
+# add a diagonal reference line representing random classification
+abline(
+  a = 0,
+  b = 1,
+  lty = 2,
+  col = "grey60"
 )

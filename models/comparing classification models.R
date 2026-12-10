@@ -1,6 +1,6 @@
-######################################
-#  COMPARING CLASSIFICATION MODELS  #
-######################################
+ ######################################
+ #  COMPARING CLASSIFICATION MODELS   #
+ ######################################
 
 # load the shared training and testing data
 source("model_training.R")
